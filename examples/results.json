@@ -1,0 +1,290 @@
+[
+  {
+    "scenario": 5,
+    "baseline": {
+      "states": [
+        "achieved",
+        "missed",
+        "missed",
+        "partial",
+        "missed"
+      ],
+      "success": false
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "step": 2,
+        "repair": 1,
+        "recorded_reason": "completed_count_increased",
+        "states": [
+          "missed",
+          "achieved",
+          "achieved",
+          "achieved",
+          "missed"
+        ],
+        "success": true
+      }
+    ]
+  },
+  {
+    "scenario": 11,
+    "baseline": {
+      "states": [
+        "achieved",
+        "partial",
+        "missed",
+        "missed",
+        "missed"
+      ],
+      "success": false
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "step": 16,
+        "repair": 1,
+        "recorded_reason": "next_milestone_partial_regressed",
+        "states": [
+          "achieved",
+          "missed",
+          "missed",
+          "missed",
+          "missed"
+        ],
+        "success": false
+      },
+      {
+        "attempt": 2,
+        "step": 16,
+        "repair": 2,
+        "recorded_reason": "no_progress",
+        "states": [
+          "achieved",
+          "partial",
+          "missed",
+          "missed",
+          "missed"
+        ],
+        "success": false
+      }
+    ]
+  },
+  {
+    "scenario": 12,
+    "baseline": {
+      "states": [
+        "achieved",
+        "achieved",
+        "achieved",
+        "missed"
+      ],
+      "success": false
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "step": 11,
+        "repair": 1,
+        "recorded_reason": "task_newly_successful",
+        "states": [
+          "achieved",
+          "achieved",
+          "achieved",
+          "achieved"
+        ],
+        "success": true
+      }
+    ]
+  },
+  {
+    "scenario": 24,
+    "baseline": {
+      "states": [
+        "achieved",
+        "achieved",
+        "missed",
+        "missed",
+        "missed"
+      ],
+      "success": false
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "step": 1,
+        "repair": 1,
+        "recorded_reason": "no_progress",
+        "states": [
+          "achieved",
+          "achieved",
+          "missed",
+          "missed",
+          "missed"
+        ],
+        "success": false
+      },
+      {
+        "attempt": 2,
+        "step": 1,
+        "repair": 2,
+        "recorded_reason": "achieved_frontier_increased",
+        "states": [
+          "achieved",
+          "achieved",
+          "partial",
+          "achieved",
+          "missed"
+        ],
+        "success": false
+      }
+    ]
+  },
+  {
+    "scenario": 33,
+    "baseline": {
+      "states": [
+        "achieved",
+        "partial",
+        "partial",
+        "missed"
+      ],
+      "success": false
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "step": 15,
+        "repair": 1,
+        "recorded_reason": "achieved_frontier_regressed",
+        "states": [
+          "partial",
+          "missed",
+          "missed",
+          "missed"
+        ],
+        "success": false
+      },
+      {
+        "attempt": 2,
+        "step": 15,
+        "repair": 2,
+        "recorded_reason": "task_newly_successful",
+        "states": [
+          "partial",
+          "partial",
+          "partial",
+          "achieved"
+        ],
+        "success": true
+      }
+    ]
+  },
+  {
+    "scenario": 34,
+    "baseline": {
+      "states": [
+        "missed",
+        "partial",
+        "achieved",
+        "missed"
+      ],
+      "success": false
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "step": 11,
+        "repair": 1,
+        "recorded_reason": "no_progress",
+        "states": [
+          "partial",
+          "partial",
+          "achieved",
+          "missed"
+        ],
+        "success": false
+      },
+      {
+        "attempt": 2,
+        "step": 11,
+        "repair": 2,
+        "recorded_reason": "no_progress",
+        "states": [
+          "missed",
+          "partial",
+          "achieved",
+          "missed"
+        ],
+        "success": false
+      }
+    ]
+  },
+  {
+    "scenario": 37,
+    "baseline": {
+      "states": [
+        "partial",
+        "missed",
+        "missed"
+      ],
+      "success": false
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "step": 1,
+        "repair": 1,
+        "recorded_reason": "no_progress",
+        "states": [
+          "partial",
+          "missed",
+          "missed"
+        ],
+        "success": false
+      },
+      {
+        "attempt": 2,
+        "step": 1,
+        "repair": 2,
+        "recorded_reason": "no_progress",
+        "states": [
+          "partial",
+          "missed",
+          "missed"
+        ],
+        "success": false
+      }
+    ]
+  },
+  {
+    "scenario": 42,
+    "baseline": {
+      "states": [
+        "achieved",
+        "partial",
+        "partial",
+        "partial",
+        "missed"
+      ],
+      "success": false
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "step": 6,
+        "repair": 1,
+        "recorded_reason": "achieved_frontier_increased",
+        "states": [
+          "achieved",
+          "achieved",
+          "achieved",
+          "achieved",
+          "missed"
+        ],
+        "success": false
+      }
+    ]
+  }
+]

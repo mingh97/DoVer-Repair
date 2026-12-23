@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pickle
+*.pkl
+.env*
+.venv/
+logs/
+GT/
+Agents_Failure_Attribution/
+*.json
+!examples/results.json
+*.jsonl
+*.log
+downloads/
+record/
+websurfer_profile*/
