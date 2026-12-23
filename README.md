@@ -68,18 +68,28 @@ python -m playwright install chromium
 python scripts/run_local_repair_search.py --help
 ```
 
-#### 准备输入
+#### 准备数据集与人工参考步骤
 
-在 `ACV/misc/DoVer` 下准备以下文件。原始日志、检查点、浏览器资料及第三方数据集不随本仓库分发。
+在 `ACV/misc/DoVer` 下获取 [Who&When 上游仓库](https://github.com/mingyin1/Agents_Failure_Attribution)。
 
-| 输入文件 | 用途 |
-| --- | --- |
-| `Agents_Failure_Attribution/Who&When/Hand-Crafted/{编号}.json` | [Who&When](https://github.com/mingyin1/Agents_Failure_Attribution) 任务描述与参考答案 |
-| `GT/scenario{编号}_steps.txt` | 人工参考步骤 |
-| `*_history.json` | 供归因和进度评估读取的消息历史 |
-| `*_history.pickle` 和 `*_cache.pickle` | 同一次运行保存的历史对象与状态缓存 |
+```sh
+git clone https://github.com/mingyin1/Agents_Failure_Attribution.git
+mkdir -p GT
+```
 
-仅加载自己生成或已验证来源的 pickle 文件。通过环境变量设置 `OPENAI_API_KEY`，按需配置 `OPENAI_BASE_URL` 和 `M1_MODEL`。在线回放会调用模型和外部工具，可能产生费用，请使用隔离环境。
+确认所选场景位于 `Agents_Failure_Attribution/Who&When/Hand-Crafted/{编号}.json`。里程碑提取还需要该任务的人工参考步骤。若已有标注，将它保存到 `GT/scenario{编号}_steps.txt`。也可以根据任务编写参考步骤，每行写一个预期动作及其结果。
+
+在运行环境中设置 `OPENAI_API_KEY`，按需设置 `OPENAI_BASE_URL`。在线运行会调用模型和外部工具，可能产生费用。
+
+#### 生成基线日志和检查点
+
+安装步骤保留了 ACV 上游的 `scripts/simulation_runner.py`。它读取数据集中的任务，启动 Magentic-One，并在任务结束时保存基线日志和两个检查点文件。以下命令使用场景 12，指定第 1 轮。
+
+```sh
+python scripts/simulation_runner.py --scenario 12 --round 1 --task-source question --model gpt-4o --auto-exit
+```
+
+检查 `logs/scenario_12/1/` 中的 `scenario_12_history.json`、`scenario_12_history.pickle` 和 `scenario_12_cache.pickle` 是否齐全。同一次运行生成的三个文件一起传给搜索脚本。修复搜索以失败轨迹为起点。如果这轮已经答对，可换一个场景，或用新的轮次生成基线并同步修改搜索命令中的轮次和路径。
 
 #### 启动搜索
 
