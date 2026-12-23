@@ -37,4 +37,63 @@
 
 一旦出现进展，程序即停止搜索。第 2 或第 3 项出现退步时，本次尝试判为无进展，后续指标不能抵消该退步。若所有尝试均无进展，搜索在候选方案用尽或达到尝试上限时结束。
 
-[查看局部修复与回放示例](examples/scenario_42.md)
+## 使用指南
+
+### 离线复核
+
+在本仓库根目录使用 Python 3.11 执行以下命令。复核脚本使用标准库读取 `examples/results.json` 并重新计算已有记录的结果，无需配置模型密钥。
+
+```sh
+python audit_results.py
+python -m unittest discover -s tests -v
+```
+
+### 从检查点运行修复搜索
+
+
+#### 安装环境
+
+本仓库提供对上游 DoVer 的修改文件。建议在独立的 Python 3.11 环境中安装，准备 Node.js 18+ 和浏览器运行环境。以下 Bash 命令从新的工作目录执行。
+
+```sh
+git clone https://github.com/microsoft/ACV.git
+git -C ACV checkout cc92001c9e6159a2b96464abeb9a66654d4d304b
+git clone https://github.com/mingh97/DoVer-Repair.git
+cp -R DoVer-Repair/scripts DoVer-Repair/analysis DoVer-Repair/src ACV/misc/DoVer/
+cd ACV/misc/DoVer
+python -m pip install -r requirements.txt
+(cd src/agdebugger/frontend && npm install && npm run build)
+python -m pip install -e src/agdebugger -e src/autogen-agentchat -e src/autogen-ext
+python -m playwright install chromium
+python scripts/run_local_repair_search.py --help
+```
+
+#### 准备输入
+
+在 `ACV/misc/DoVer` 下准备以下文件。原始日志、检查点、浏览器资料及第三方数据集不随本仓库分发。
+
+| 输入文件 | 用途 |
+| --- | --- |
+| `Agents_Failure_Attribution/Who&When/Hand-Crafted/{编号}.json` | [Who&When](https://github.com/mingyin1/Agents_Failure_Attribution) 任务描述与参考答案 |
+| `GT/scenario{编号}_steps.txt` | 人工参考步骤 |
+| `*_history.json` | 供归因和进度评估读取的消息历史 |
+| `*_history.pickle` 和 `*_cache.pickle` | 同一次运行保存的历史对象与状态缓存 |
+
+仅加载自己生成或已验证来源的 pickle 文件。通过环境变量设置 `OPENAI_API_KEY`，按需配置 `OPENAI_BASE_URL` 和 `M1_MODEL`。在线回放会调用模型和外部工具，可能产生费用，请使用隔离环境。
+
+#### 启动搜索
+
+```sh
+python scripts/run_local_repair_search.py --scenario 12 --round 1 \
+  --hist-path logs/scenario_12/1/scenario_12_history.json \
+  --history-pickle logs/scenario_12/1/scenario_12_history.pickle \
+  --cache-pickle logs/scenario_12/1/scenario_12_cache.pickle \
+  --human-annotation-steps-file GT/scenario12_steps.txt \
+  --search-name local_repair_01
+```
+
+每次运行使用新的 `--search-name`，避免覆盖已有结果。上述命令将搜索汇总写入 `logs/scenario_12/1/local_repair_01/search_summary.json`。各候选目录保存修复方案、回放轨迹和复评结果。
+
+## 许可
+
+项目沿用上游 [MIT 许可](LICENSE)，保留 Microsoft 版权声明。第三方数据集适用各自的使用条款。
